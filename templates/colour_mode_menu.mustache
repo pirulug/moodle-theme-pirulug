@@ -30,8 +30,8 @@
                 aria-haspopup="true"
                 aria-controls="pirulug-colourmode-action-menu"
                 title="{{currenttogglelabel}}"
-                class="pirulug-mode-btn dropdown-toggle">
-            <i class="icon fa {{currenticon}} fa-fw m-0" aria-hidden="true" data-region="pirulug-colourmode-current-icon"></i>
+                class="pirulug-mode-btn">
+            <i class="icon bi {{currenticon}} m-0" aria-hidden="true" data-region="pirulug-colourmode-current-icon"></i>
             <span class="visually-hidden" data-region="pirulug-colourmode-current-label">{{currenttogglelabel}}</span>
         </button>
         <div role="menu"
@@ -47,7 +47,7 @@
                         data-icon="{{icon}}"
                         data-togglelabel="{{togglelabel}}"
                         aria-checked="{{#isactive}}true{{/isactive}}{{^isactive}}false{{/isactive}}">
-                    <i class="icon fa {{icon}} fa-fw" aria-hidden="true"></i>
+                    <i class="icon bi {{icon}}" aria-hidden="true"></i>
                     <span>{{label}}</span>
                 </button>
             {{/modes}}

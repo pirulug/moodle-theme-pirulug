@@ -84,15 +84,37 @@ body {
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-h1, h2, h3, h4, h5, h6,
-.h1, .h2, .h3, .h4, .h5, .h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.h1,
+.h2,
+.h3,
+.h4,
+.h5,
+.h6 {
     font-family: var(--pirulug-font-display);
     letter-spacing: -0.025em;
     font-weight: 700;
 }
 
-code, pre, kbd, samp {
+code,
+pre,
+kbd,
+samp {
     font-family: var(--pirulug-font-mono);
+}
+
+// Crisp Bootstrap Icons alignment across Moodle buttons, navbars, drawers, and inputs.
+i.icon.bi {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    vertical-align: -0.125em;
 }
 
 * {
@@ -335,6 +357,7 @@ a.aalink:hover,
 // ============================================================================
 
 .course-content {
+
     .section.course-section,
     li.section.main {
         background-color: var(--pirulug-surface-elevated) !important;
@@ -353,7 +376,7 @@ a.aalink:hover,
     .course-section-header,
     .section-item,
     .course-content-item-content,
-    .course-section .section-item > div {
+    .course-section .section-item>div {
         background-color: transparent !important;
         border-color: var(--pirulug-border) !important;
         border-radius: var(--pirulug-radius) !important;
@@ -481,10 +504,316 @@ a.aalink:hover,
 }
 
 // ============================================================================
+// Login Page Redesign (Neutral Dark/Light + Crisp XS Inputs)
+// ============================================================================
+
+body.pagelayout-login {
+    background-color: var(--pirulug-canvas) !important;
+
+    #page-wrapper {
+        min-height: 100vh;
+        height: auto;
+    }
+
+    #page {
+        margin: 0 !important;
+        padding: 0 !important;
+        min-height: 100vh;
+        background-color: var(--pirulug-canvas) !important;
+    }
+
+    .login-container {
+        box-shadow: var(--pirulug-shadow);
+        margin: 0;
+
+        .login-heading {
+            font-family: var(--pirulug-font-display);
+            font-size: 1.65rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: var(--pirulug-text);
+            margin-bottom: 0.35rem;
+        }
+
+        .login-form {
+
+            .form-label,
+            label {
+                font-size: 0.85rem;
+                font-weight: 600;
+                color: var(--pirulug-text);
+                margin-bottom: 0.4rem;
+            }
+
+            .login-input-wrapper {
+                position: relative;
+
+                .form-control {
+                    background-color: var(--pirulug-surface-subtle) !important;
+                    border: 1px solid var(--pirulug-border-strong) !important;
+                    color: var(--pirulug-text) !important;
+                    border-radius: var(--pirulug-radius) !important;
+                    height: 2.75rem;
+                    padding-inline-start: 2.75rem !important;
+                    font-size: 0.925rem;
+
+                    &::placeholder {
+                        color: var(--pirulug-text-muted);
+                    }
+
+                    &:focus {
+                        background-color: var(--pirulug-surface-elevated) !important;
+                        border-color: var(--pirulug-accent) !important;
+                        box-shadow: 0 0 0 3px var(--pirulug-accent-soft) !important;
+                    }
+                }
+
+                .login-input-icon {
+                    position: absolute;
+                    inset-inline-start: 0.9rem;
+                    top: 50%;
+                    transform: translateY(-50%);
+                    color: var(--pirulug-text-muted) !important;
+                    z-index: 6;
+                    pointer-events: none;
+                }
+
+                .toggle-sensitive-btn {
+                    background-color: var(--pirulug-surface-elevated) !important;
+                    border: 1px solid var(--pirulug-border-strong) !important;
+                    border-left: none !important;
+                    color: var(--pirulug-text-muted) !important;
+                    border-radius: 0 var(--pirulug-radius) var(--pirulug-radius) 0 !important;
+                    padding: 0 0.85rem;
+                    transition: background-color 0.15s ease, color 0.15s ease;
+
+                    &:hover {
+                        background-color: var(--pirulug-surface-hover) !important;
+                        color: var(--pirulug-text) !important;
+                    }
+                }
+            }
+
+            .login-form-submit .btn-primary {
+                width: 100%;
+                height: 2.75rem;
+                font-weight: 600;
+                font-size: 0.95rem;
+                border-radius: var(--pirulug-radius) !important;
+                box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+            }
+
+            .login-form-forgotpassword a {
+                font-size: 0.85rem;
+                font-weight: 500;
+                color: var(--pirulug-accent);
+                text-decoration: none;
+
+                &:hover {
+                    text-decoration: underline;
+                }
+            }
+        }
+
+        .login-divider {
+            border-color: var(--pirulug-border) !important;
+            margin: 1.25rem 0;
+        }
+    }
+}
+
+// ============================================================================
+// Login Page Redesign (Neutral Dark/Light + Crisp XS Inputs)
+// ============================================================================
+
+body.pagelayout-login {
+    background-color: var(--pirulug-canvas) !important;
+
+    #page-wrapper {
+        min-height: 100vh;
+        height: auto;
+    }
+
+    #page {
+        margin: 0 !important;
+        padding: 0 !important;
+        min-height: 100vh;
+        background-color: var(--pirulug-canvas) !important;
+    }
+
+    .login-container {
+        box-shadow: var(--pirulug-shadow);
+        margin: 0;
+
+        .login-heading {
+            font-family: var(--pirulug-font-display);
+            font-size: 1.65rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: var(--pirulug-text);
+            margin-bottom: 0.35rem;
+        }
+
+        .login-form {
+
+            .form-label,
+            label {
+                font-size: 0.85rem;
+                font-weight: 600;
+                color: var(--pirulug-text);
+                margin-bottom: 0.4rem;
+            }
+
+            .login-input-wrapper {
+                position: relative;
+
+                .form-control {
+                    background-color: var(--pirulug-surface-subtle) !important;
+                    border: 1px solid var(--pirulug-border-strong) !important;
+                    color: var(--pirulug-text) !important;
+                    border-radius: var(--pirulug-radius) !important;
+                    height: 2.75rem;
+                    padding-inline-start: 2.75rem !important;
+                    font-size: 0.925rem;
+
+                    &::placeholder {
+                        color: var(--pirulug-text-muted);
+                    }
+
+                    &:focus {
+                        background-color: var(--pirulug-surface-elevated) !important;
+                        border-color: var(--pirulug-accent) !important;
+                        box-shadow: 0 0 0 3px var(--pirulug-accent-soft) !important;
+                    }
+                }
+
+                .login-input-icon {
+                    position: absolute;
+                    inset-inline-start: 0.9rem;
+                    top: 50%;
+                    transform: translateY(-50%);
+                    color: var(--pirulug-text-muted) !important;
+                    z-index: 6;
+                    pointer-events: none;
+                }
+
+                .toggle-sensitive-btn {
+                    background-color: var(--pirulug-surface-elevated) !important;
+                    border: 1px solid var(--pirulug-border-strong) !important;
+                    border-left: none !important;
+                    color: var(--pirulug-text-muted) !important;
+                    border-radius: 0 var(--pirulug-radius) var(--pirulug-radius) 0 !important;
+                    padding: 0 0.85rem;
+                    transition: background-color 0.15s ease, color 0.15s ease;
+
+                    &:hover {
+                        background-color: var(--pirulug-surface-hover) !important;
+                        color: var(--pirulug-text) !important;
+                    }
+                }
+            }
+
+            .login-form-submit .btn-primary {
+                width: 100%;
+                height: 2.75rem;
+                font-weight: 600;
+                font-size: 0.95rem;
+                border-radius: var(--pirulug-radius) !important;
+                box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+            }
+
+            .login-form-forgotpassword a {
+                font-size: 0.85rem;
+                font-weight: 500;
+                color: var(--pirulug-accent);
+                text-decoration: none;
+
+                &:hover {
+                    text-decoration: underline;
+                }
+            }
+        }
+
+        .login-divider {
+            border-color: var(--pirulug-border) !important;
+            margin: 1.25rem 0;
+        }
+    }
+}
+
+// ============================================================================
+// Activity Chooser Modal (Dark & Light Readable Hover / Selected + Radius XS)
+// ============================================================================
+
+.modchooser {
+    .modchoosernav {
+        --bs-nav-pills-border-radius: var(--pirulug-radius);
+
+        .nav-link {
+            border-radius: var(--pirulug-radius) !important;
+            color: var(--pirulug-text-muted);
+
+            &:hover {
+                background-color: var(--pirulug-surface-hover);
+                color: var(--pirulug-text);
+            }
+
+            &.active {
+                background-color: color-mix(in srgb, var(--pirulug-accent) 18%, var(--pirulug-surface-elevated)) !important;
+                color: var(--pirulug-text) !important;
+                border: 1px solid var(--pirulug-accent) !important;
+                font-weight: 600;
+            }
+        }
+    }
+
+    .modchoosercontent .optionscontainer .option {
+        --bs-btn-border-radius: var(--pirulug-radius);
+        border-radius: var(--pirulug-radius) !important;
+        border: 1px solid transparent !important;
+        transition: background-color 0.15s ease, border-color 0.15s ease;
+
+        .optionname,
+        .optioninfo,
+        a {
+            color: var(--pirulug-text) !important;
+        }
+
+        .optionactions .btn {
+            color: var(--pirulug-text-muted) !important;
+
+            &:hover {
+                color: var(--pirulug-text) !important;
+                background-color: var(--pirulug-surface-hover) !important;
+            }
+        }
+
+        &:not(.selected):hover {
+            background-color: var(--pirulug-surface-hover) !important;
+            border-color: var(--pirulug-border-strong) !important;
+        }
+
+        &.selected,
+        &.selected:hover {
+            background-color: color-mix(in srgb, var(--pirulug-accent) 16%, var(--pirulug-surface-elevated)) !important;
+            border-color: var(--pirulug-accent) !important;
+            box-shadow: inset 0 0 0 1px var(--pirulug-accent);
+        }
+    }
+
+    .optionsummary {
+        border-radius: var(--pirulug-radius) !important;
+        background-color: var(--pirulug-surface-elevated) !important;
+        border-color: var(--pirulug-border) !important;
+    }
+}
+
+// ============================================================================
 // Footer Popover Button & Dark Mode Overrides
 // ============================================================================
 
 #page-footer.footer-popover {
+
     .btn-footer-popover,
     .btn-footer-communication {
         border-radius: var(--pirulug-radius) !important;

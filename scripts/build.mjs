@@ -1,8 +1,9 @@
 /**
  * Build script for theme_pirulug:
  * 1. Copies locally installed Fontsource variable fonts into fonts/<family>/
- * 2. Generates style/fonts.css using Moodle's [[font:theme|...]] URL token syntax
- * 3. Compiles Tailwind CSS v4 (src/tailwind.css -> style/pirulug.css)
+ * 2. Copies locally installed Bootstrap Icons fonts into fonts/bootstrap-icons/
+ * 3. Generates style/fonts.css using Moodle's [[font:theme|...]] URL token syntax
+ * 4. Compiles Tailwind CSS v4 (src/tailwind.css -> style/pirulug.css)
  */
 
 import fs from 'node:fs';
@@ -26,7 +27,7 @@ const styleRoot = path.join(rootDir, 'style');
 fs.mkdirSync(fontsRoot, {recursive: true});
 fs.mkdirSync(styleRoot, {recursive: true});
 
-let combinedFontsCss = '/* Auto-generated from Fontsource packages by scripts/build.mjs */\n';
+let combinedFontsCss = '/* Auto-generated from Fontsource & Bootstrap Icons by scripts/build.mjs */\n';
 
 for (const {pkg, folder} of fontPackages) {
     const pkgDir = path.join(rootDir, 'node_modules', ...pkg.split('/'));
@@ -40,14 +41,12 @@ for (const {pkg, folder} of fontPackages) {
     const destDir = path.join(fontsRoot, folder);
     fs.mkdirSync(destDir, {recursive: true});
 
-    // Copy all woff2 files for this Fontsource variable font.
     for (const file of fs.readdirSync(filesDir)) {
         if (file.endsWith('.woff2')) {
             fs.copyFileSync(path.join(filesDir, file), path.join(destDir, file));
         }
     }
 
-    // Rewrite relative Fontsource URLs to Moodle's [[font:theme|...]] placeholder.
     const rawCss = fs.readFileSync(cssPath, 'utf8');
     const rewrittenCss = rawCss.replace(
         /url\(\.\/files\/([^)]+)\)/g,
@@ -57,8 +56,34 @@ for (const {pkg, folder} of fontPackages) {
     combinedFontsCss += `\n/* ${pkg} */\n${rewrittenCss}\n`;
 }
 
+// Bundle Bootstrap Icons fonts + CSS locally using Moodle's [[font:theme|...]] syntax.
+const biDir = path.join(rootDir, 'node_modules', 'bootstrap-icons', 'font');
+const biFontsSrc = path.join(biDir, 'fonts');
+const biCssPath = path.join(biDir, 'bootstrap-icons.min.css');
+
+if (!fs.existsSync(biCssPath)) {
+    throw new Error(`Missing bootstrap-icons CSS: ${biCssPath}. Run "npm install" first.`);
+}
+
+const biDestDir = path.join(fontsRoot, 'bootstrap-icons');
+fs.mkdirSync(biDestDir, {recursive: true});
+
+for (const file of fs.readdirSync(biFontsSrc)) {
+    if (file.endsWith('.woff2') || file.endsWith('.woff')) {
+        fs.copyFileSync(path.join(biFontsSrc, file), path.join(biDestDir, file));
+    }
+}
+
+const rawBiCss = fs.readFileSync(biCssPath, 'utf8');
+const rewrittenBiCss = rawBiCss.replace(
+    /url\(["']?(?:\.\/)?fonts\/(bootstrap-icons\.woff2?)(?:\?[^"')]+)?["']?\)/g,
+    `url('[[font:theme|bootstrap-icons/$1]]')`
+);
+
+combinedFontsCss += `\n/* bootstrap-icons */\n${rewrittenBiCss}\n`;
+
 fs.writeFileSync(path.join(styleRoot, 'fonts.css'), combinedFontsCss, 'utf8');
-console.log('✓ Generated style/fonts.css and copied Fontsource .woff2 files to fonts/');
+console.log('✓ Generated style/fonts.css (Fontsource + Bootstrap Icons) and copied fonts to fonts/');
 
 // Compile Tailwind CSS v4.
 const twBin = path.join(

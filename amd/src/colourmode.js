@@ -101,7 +101,7 @@ const applyMode = (mode) => {
             }
             const icon = menu.querySelector(SELECTORS.CURRENTICON);
             if (icon) {
-                icon.className = `icon fa ${option.dataset.icon} fa-fw m-0`;
+                icon.className = `icon bi ${option.dataset.icon} m-0`;
             }
             const label = menu.querySelector(SELECTORS.CURRENTLABEL);
             if (label) {

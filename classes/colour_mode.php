@@ -39,11 +39,11 @@ class colour_mode {
     /** @var string User preference and cookie key. */
     public const PREFERENCE = 'theme_pirulug_colourmode';
 
-    /** @var array<string, string> Font Awesome icons for each mode. */
+    /** @var array<string, string> Bootstrap Icons for each mode. */
     private const ICONS = [
-        self::LIGHT => 'fa-sun',
-        self::DARK => 'fa-moon',
-        self::AUTO => 'fa-circle-half-stroke',
+        self::LIGHT => 'bi-sun',
+        self::DARK => 'bi-moon-stars',
+        self::AUTO => 'bi-circle-half',
     ];
 
     /**

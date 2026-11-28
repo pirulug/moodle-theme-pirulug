@@ -17,49 +17,78 @@
 {{!
     @template theme_pirulug/login
 
-    Modern split-screen login page with floating Dark/Light mode switcher.
+    Modern 50/50 split-screen login page with neutral dark/light mode and xs radius.
 }}
 {{> theme_boost/head }}
 
 <body {{{ bodyattributes }}}>
 {{> core/local/toast/wrapper}}
 
-<div id="page-wrapper" class="pirulug-login-shell">
+<div id="page-wrapper">
     {{{ output.standard_top_of_body_html }}}
 
-    <aside class="pirulug-login-hero">
-        <div class="relative z-10 flex items-center gap-3">
-            <span class="inline-flex h-10 w-10 items-center justify-center rounded-xs bg-white/15 text-lg font-bold backdrop-blur-md">
-                P
-            </span>
-            <span class="font-display text-xl font-bold tracking-tight">{{{ siteshortname }}}</span>
-        </div>
+    <div id="page" class="mt-0 p-0">
+        <div class="pirulug-login-grid">
+            <aside class="pirulug-login-hero">
+                <div class="pirulug-login-hero-pattern" aria-hidden="true"></div>
 
-        <div class="relative z-10 max-w-md space-y-4">
-            <h1 class="font-display text-4xl font-extrabold leading-tight text-white">
-                {{{ sitename }}}
-            </h1>
-            <p class="text-base text-indigo-100/90">
-                {{#str}}choosereadme, theme_pirulug{{/str}}
-            </p>
-        </div>
+                <div class="relative z-10 flex items-center gap-3">
+                    {{# output.should_display_navbar_logo }}
+                        <img src="{{output.get_compact_logo_url}}" class="max-h-9 w-auto" alt="{{siteshortname}}">
+                    {{/ output.should_display_navbar_logo }}
+                    {{^ output.should_display_navbar_logo }}
+                        <span class="inline-flex h-9 w-9 items-center justify-center rounded-xs bg-indigo-600 text-base font-bold text-white shadow-sm">
+                            P
+                        </span>
+                    {{/ output.should_display_navbar_logo }}
+                    <span class="font-display text-lg font-bold tracking-tight text-white">{{{ siteshortname }}}</span>
+                </div>
 
-        <div class="relative z-10 text-xs text-indigo-200/80">
-            {{#str}}poweredbymoodle, core{{/str}}
-        </div>
-    </aside>
+                <div class="relative z-10 max-w-lg space-y-5">
+                    <div class="inline-flex items-center gap-2 rounded-xs border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium tracking-wide text-neutral-300 backdrop-blur-sm">
+                        <span class="h-1.5 w-1.5 rounded-full bg-indigo-400"></span>
+                        <span>Moodle 5.3</span>
+                    </div>
+                    <h1 class="font-display text-4xl font-extrabold leading-tight tracking-tight text-white xl:text-5xl">
+                        {{{ sitename }}}
+                    </h1>
+                    <p class="text-sm leading-relaxed text-neutral-300/90 sm:text-base">
+                        {{#str}}choosereadme, theme_pirulug{{/str}}
+                    </p>
+                </div>
 
-    <main id="page" class="pirulug-login-panel mt-0">
-        {{# output.colour_mode_menu }}
-            <div class="absolute top-5 right-5 z-20">
-                {{{ . }}}
-            </div>
-        {{/ output.colour_mode_menu }}
+                <div class="relative z-10 flex items-center justify-between border-t border-white/10 pt-5 text-xs text-neutral-400">
+                    <span>{{#str}}poweredbymoodle, core{{/str}}</span>
+                    <span class="font-mono text-neutral-500">Pirulug Theme</span>
+                </div>
+            </aside>
 
-        <div class="pirulug-login-card">
-            {{{ output.main_content }}}
+            <main class="pirulug-login-panel">
+                <div class="flex w-full items-center justify-between lg:justify-end">
+                    <div class="flex items-center gap-2.5 lg:hidden">
+                        <span class="inline-flex h-8 w-8 items-center justify-center rounded-xs bg-indigo-600 text-sm font-bold text-white">
+                            P
+                        </span>
+                        <span class="font-display text-base font-bold text-neutral-900 dark:text-white">{{{ siteshortname }}}</span>
+                    </div>
+
+                    {{# output.colour_mode_menu }}
+                        <div>{{{ . }}}</div>
+                    {{/ output.colour_mode_menu }}
+                </div>
+
+                <div class="my-auto flex w-full justify-center py-8">
+                    <div class="pirulug-login-card login-container">
+                        {{{ output.main_content }}}
+                    </div>
+                </div>
+
+                <div class="w-full text-center text-xs text-neutral-500">
+                    {{{ sitename }}}
+                </div>
+            </main>
         </div>
-    </main>
+    </div>
 
     {{> theme_pirulug/footer }}
 </div>
