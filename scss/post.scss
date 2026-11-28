@@ -14,8 +14,8 @@
     --bs-border-radius-xxl: 0.125rem;
 
     --pirulug-accent: #{$primary};
-    --pirulug-accent-soft: rgba(79, 70, 229, 0.10);
-    --pirulug-accent-border: rgba(79, 70, 229, 0.28);
+    --pirulug-accent-soft: color-mix(in srgb, var(--pirulug-accent) 12%, transparent);
+    --pirulug-accent-border: color-mix(in srgb, var(--pirulug-accent) 32%, transparent);
 
     --pirulug-canvas: #f5f5f5;
     --pirulug-surface: #ffffff;
@@ -32,9 +32,8 @@
 
 [data-bs-theme="dark"],
 .dark {
-    --pirulug-accent: #818cf8;
-    --pirulug-accent-soft: rgba(129, 140, 248, 0.14);
-    --pirulug-accent-border: rgba(129, 140, 248, 0.32);
+    --pirulug-accent-soft: color-mix(in srgb, var(--pirulug-accent) 16%, transparent);
+    --pirulug-accent-border: color-mix(in srgb, var(--pirulug-accent) 38%, transparent);
 
     // Pure neutral black / carbon surface hierarchy (no bluish tint).
     --pirulug-canvas: #0a0a0a;
@@ -53,6 +52,8 @@
     --bs-body-bg: #0a0a0a;
     --bs-body-bg-rgb: 10, 10, 10;
     --bs-body-color: #fafafa;
+    --bs-link-color: var(--pirulug-accent);
+    --bs-link-hover-color: color-mix(in srgb, var(--pirulug-accent) 82%, #ffffff);
     --bs-secondary-color: #a3a3a3;
     --bs-tertiary-color: #737373;
     --bs-secondary-bg: #171717;
@@ -805,6 +806,115 @@ body.pagelayout-login {
         border-radius: var(--pirulug-radius) !important;
         background-color: var(--pirulug-surface-elevated) !important;
         border-color: var(--pirulug-border) !important;
+    }
+}
+
+// ============================================================================
+// YUI Dialogues, File Picker & File Manager (Unified Neutral Dark + Radius XS)
+// ============================================================================
+
+.pirulug-brand-badge {
+    background-color: var(--pirulug-accent) !important;
+    color: #ffffff !important;
+    border-radius: var(--pirulug-radius) !important;
+}
+
+.moodle-dialogue-base {
+    .moodle-dialogue-lightbox {
+        background-color: rgba(0, 0, 0, 0.72) !important;
+        backdrop-filter: blur(2px);
+    }
+
+    .moodle-dialogue-wrap.moodle-dialogue-content {
+        background-color: var(--pirulug-surface) !important;
+        border: 1px solid var(--pirulug-border-strong) !important;
+        border-radius: var(--pirulug-radius) !important;
+        box-shadow: var(--pirulug-shadow) !important;
+        color: var(--pirulug-text) !important;
+    }
+
+    .moodle-dialogue-hd {
+        background-color: var(--pirulug-surface) !important;
+        border-bottom: 1px solid var(--pirulug-border) !important;
+        color: var(--pirulug-text) !important;
+        font-family: var(--pirulug-font-display);
+    }
+
+    .moodle-dialogue-bd {
+        background-color: var(--pirulug-surface) !important;
+        color: var(--pirulug-text) !important;
+    }
+}
+
+.file-picker,
+.filemanager {
+    .fp-navbar,
+    .filemanager-toolbar {
+        background-color: var(--pirulug-surface-elevated) !important;
+        border: 1px solid var(--pirulug-border) !important;
+        border-radius: var(--pirulug-radius) !important;
+    }
+
+    .fp-content,
+    .filemanager-container {
+        background-color: var(--pirulug-surface-elevated) !important;
+        border: 1px solid var(--pirulug-border) !important;
+        border-radius: var(--pirulug-radius) !important;
+        color: var(--pirulug-text) !important;
+    }
+
+    .fp-repo-area {
+        background-color: var(--pirulug-surface) !important;
+        border-right: 1px solid var(--pirulug-border) !important;
+
+        .nav-link {
+            border-radius: var(--pirulug-radius) !important;
+            color: var(--pirulug-text-muted);
+
+            &:hover {
+                background-color: var(--pirulug-surface-hover) !important;
+                color: var(--pirulug-text) !important;
+            }
+
+            &.active {
+                background-color: var(--pirulug-accent) !important;
+                color: #ffffff !important;
+            }
+        }
+    }
+
+    .fp-viewbar .btn,
+    .fp-toolbar .btn {
+        background-color: var(--pirulug-surface-subtle) !important;
+        border: 1px solid var(--pirulug-border-strong) !important;
+        color: var(--pirulug-text) !important;
+        border-radius: var(--pirulug-radius) !important;
+
+        &:hover,
+        &.checked {
+            background-color: var(--pirulug-surface-hover) !important;
+            border-color: var(--pirulug-accent) !important;
+        }
+    }
+
+    .fp-file-upload-form input[type="file"] {
+        color: var(--pirulug-text);
+    }
+}
+
+// Secondary buttons in dark mode (e.g. Cancelar, Borrar cachés).
+[data-bs-theme="dark"] {
+    .btn-secondary,
+    .btn-outline-secondary {
+        background-color: var(--pirulug-surface-subtle) !important;
+        border-color: var(--pirulug-border-strong) !important;
+        color: var(--pirulug-text) !important;
+
+        &:hover {
+            background-color: var(--pirulug-surface-hover) !important;
+            border-color: var(--pirulug-border-strong) !important;
+            color: #ffffff !important;
+        }
     }
 }
 

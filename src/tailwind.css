@@ -37,7 +37,8 @@
     }
 
     .pirulug-mode-item.active {
-        @apply bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300;
+        background-color: var(--pirulug-accent-soft);
+        color: var(--pirulug-accent);
     }
 
     .pirulug-login-grid {
@@ -47,8 +48,8 @@
     .pirulug-login-hero {
         @apply relative hidden lg:flex flex-col justify-between overflow-hidden border-r border-neutral-800/80 bg-neutral-950 p-12 xl:p-16 text-white;
         background-image:
-            radial-gradient(circle at 18% 20%, rgba(99, 102, 241, 0.28), transparent 45%),
-            radial-gradient(circle at 82% 85%, rgba(79, 70, 229, 0.20), transparent 45%);
+            radial-gradient(circle at 18% 20%, color-mix(in srgb, var(--pirulug-accent) 28%, transparent), transparent 45%),
+            radial-gradient(circle at 82% 85%, color-mix(in srgb, var(--pirulug-accent) 18%, transparent), transparent 45%);
     }
 
     .pirulug-login-hero-pattern {
