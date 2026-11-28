@@ -1,0 +1,525 @@
+// Pirulug post-SCSS modern UI/UX design system (100% Full Width + Neutral Black Dark Mode).
+
+:root {
+    --pirulug-font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --pirulug-font-display: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', 'Inter Variable', system-ui, sans-serif;
+    --pirulug-font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --pirulug-accent: #{$primary};
+    --pirulug-accent-soft: rgba(79, 70, 229, 0.10);
+    --pirulug-accent-border: rgba(79, 70, 229, 0.28);
+
+    --pirulug-canvas: #f5f5f5;
+    --pirulug-surface: #ffffff;
+    --pirulug-surface-elevated: #ffffff;
+    --pirulug-surface-subtle: #fafafa;
+    --pirulug-surface-hover: #f0f0f0;
+    --pirulug-border: rgba(0, 0, 0, 0.08);
+    --pirulug-border-strong: rgba(0, 0, 0, 0.15);
+    --pirulug-text: #171717;
+    --pirulug-text-muted: #525252;
+    --pirulug-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px -4px rgba(0, 0, 0, 0.06);
+    --pirulug-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+[data-bs-theme="dark"],
+.dark {
+    --pirulug-accent: #818cf8;
+    --pirulug-accent-soft: rgba(129, 140, 248, 0.14);
+    --pirulug-accent-border: rgba(129, 140, 248, 0.32);
+
+    // Pure neutral black / carbon surface hierarchy (no bluish tint).
+    --pirulug-canvas: #0a0a0a;
+    --pirulug-surface: #111111;
+    --pirulug-surface-elevated: #171717;
+    --pirulug-surface-subtle: #1d1d1d;
+    --pirulug-surface-hover: #262626;
+    --pirulug-border: rgba(255, 255, 255, 0.09);
+    --pirulug-border-strong: rgba(255, 255, 255, 0.16);
+    --pirulug-text: #fafafa;
+    --pirulug-text-muted: #a3a3a3;
+    --pirulug-shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 12px 32px -4px rgba(0, 0, 0, 0.65);
+    --pirulug-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.5);
+
+    // Harmonize all Bootstrap 5.3 dark tokens to pure neutral black.
+    --bs-body-bg: #0a0a0a;
+    --bs-body-bg-rgb: 10, 10, 10;
+    --bs-body-color: #fafafa;
+    --bs-secondary-color: #a3a3a3;
+    --bs-tertiary-color: #737373;
+    --bs-secondary-bg: #171717;
+    --bs-secondary-bg-rgb: 23, 23, 23;
+    --bs-tertiary-bg: #1d1d1d;
+    --bs-tertiary-bg-rgb: 29, 29, 29;
+    --bs-border-color: rgba(255, 255, 255, 0.09);
+    --bs-border-color-translucent: rgba(255, 255, 255, 0.09);
+    --bs-card-bg: #171717;
+    --bs-card-cap-bg: #1d1d1d;
+    --bs-dropdown-bg: #141414;
+    --bs-dropdown-border-color: rgba(255, 255, 255, 0.12);
+    --bs-dropdown-link-hover-bg: rgba(255, 255, 255, 0.08);
+    --bs-modal-bg: #141414;
+    --bs-list-group-bg: #171717;
+    --bs-list-group-border-color: rgba(255, 255, 255, 0.09);
+}
+
+// ============================================================================
+// Base Typography & Scrollbars
+// ============================================================================
+
+body {
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: var(--pirulug-canvas) !important;
+    color: var(--pirulug-text);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+    font-family: var(--pirulug-font-display);
+    letter-spacing: -0.025em;
+    font-weight: 700;
+}
+
+code, pre, kbd, samp {
+    font-family: var(--pirulug-font-mono);
+}
+
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--pirulug-border-strong) transparent;
+}
+
+a.aalink,
+.sectionname a,
+.activityname a,
+.courseindex .courseindex-link {
+    text-decoration: none !important;
+    transition: color 0.15s ease;
+}
+
+a.aalink:hover,
+.sectionname a:hover,
+.activityname a:hover {
+    text-decoration: none !important;
+    color: var(--pirulug-accent);
+}
+
+// ============================================================================
+// Top Navbar Polish
+// ============================================================================
+
+.navbar.pirulug-navbar {
+    box-shadow: 0 1px 0 var(--pirulug-border);
+
+    .primary-navigation .navigation .nav-link {
+        border-radius: 0.625rem;
+        padding: 0.45rem 0.85rem;
+        margin: 0 0.125rem;
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: var(--pirulug-text-muted);
+        border-bottom: none !important;
+        transition: background-color 0.15s ease, color 0.15s ease;
+
+        &:hover {
+            background-color: var(--pirulug-surface-hover);
+            color: var(--pirulug-text);
+        }
+
+        &.active {
+            background-color: var(--pirulug-accent-soft);
+            color: var(--pirulug-accent);
+            font-weight: 600;
+        }
+    }
+
+    .editmode-switch-form {
+        padding: 0.25rem 0.65rem;
+        border-radius: 0.75rem;
+        background-color: var(--pirulug-surface-subtle);
+        border: 1px solid var(--pirulug-border);
+        margin-right: 0.25rem;
+
+        label {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--pirulug-text-muted);
+        }
+    }
+
+    .usermenu .userbutton,
+    .usermenu .dropdown-toggle {
+        border-radius: 0.75rem;
+        padding: 0.3rem 0.65rem;
+        transition: background-color 0.15s ease;
+
+        &:hover {
+            background-color: var(--pirulug-surface-hover);
+        }
+    }
+
+    .divider {
+        opacity: 0.35;
+        height: 1.5rem !important;
+    }
+}
+
+// ============================================================================
+// 100% Full-Width Main Shell
+// ============================================================================
+
+#page.drawers {
+    background-color: var(--pirulug-canvas) !important;
+    padding-left: 1rem;
+    padding-right: 1rem;
+
+    .main-inner {
+        background-color: var(--pirulug-surface);
+        border: 1px solid var(--pirulug-border);
+        border-radius: 1rem;
+        box-shadow: var(--pirulug-shadow);
+        margin: 1rem 0 1.5rem 0 !important;
+        padding: 1.5rem 2rem;
+        max-width: 100% !important;
+        width: 100% !important;
+
+        @media (max-width: 767.98px) {
+            padding: 1rem;
+        }
+    }
+
+    #region-main,
+    #region-main-box,
+    #page-content,
+    #page-header,
+    .secondary-navigation,
+    .secondary-navigation .navigation,
+    .activity-header {
+        max-width: 100% !important;
+        width: 100%;
+        background-color: transparent !important;
+        border: none;
+    }
+}
+
+#page-header {
+    padding-bottom: 0.5rem;
+
+    h1.h2,
+    .page-header-headings h1 {
+        font-size: 1.75rem;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+    }
+}
+
+// ============================================================================
+// Secondary Navigation (Modern Segmented Pill Tabs)
+// ============================================================================
+
+.secondary-navigation {
+    margin-bottom: 1.25rem;
+
+    .navigation {
+        border-bottom: 1px solid var(--pirulug-border) !important;
+        background-color: transparent;
+        padding-bottom: 0.5rem;
+
+        .nav-tabs {
+            border-bottom: none;
+            gap: 0.35rem;
+
+            .nav-link {
+                border: 1px solid transparent;
+                border-radius: 0.65rem;
+                padding: 0.45rem 0.9rem;
+                font-size: 0.875rem;
+                font-weight: 500;
+                color: var(--pirulug-text-muted);
+                background-color: transparent;
+                transition: all 0.15s ease;
+
+                &:hover {
+                    background-color: var(--pirulug-surface-hover);
+                    color: var(--pirulug-text);
+                    border-color: transparent;
+                }
+
+                &.active,
+                &[aria-current="true"] {
+                    background-color: var(--pirulug-accent-soft);
+                    color: var(--pirulug-accent);
+                    border-color: var(--pirulug-accent-border);
+                    font-weight: 600;
+                }
+            }
+        }
+    }
+}
+
+// ============================================================================
+// Left & Right Drawers (Cohesive Neutral Black Sidebar)
+// ============================================================================
+
+.drawer {
+    background-color: var(--pirulug-surface) !important;
+    border: 1px solid var(--pirulug-border) !important;
+    box-shadow: var(--pirulug-shadow);
+
+    .drawerheader {
+        border-bottom: 1px solid var(--pirulug-border);
+        padding: 0.85rem 1rem;
+        font-family: var(--pirulug-font-display);
+        font-weight: 700;
+    }
+
+    .courseindex {
+        .courseindex-item {
+            border-radius: 0.625rem;
+            padding: 0.4rem 0.6rem;
+            margin-bottom: 0.15rem;
+            transition: background-color 0.15s ease, color 0.15s ease;
+
+            &:hover {
+                background-color: var(--pirulug-surface-hover);
+            }
+
+            &.pageitem,
+            &.active {
+                background-color: var(--pirulug-accent-soft);
+                color: var(--pirulug-accent);
+                font-weight: 600;
+
+                .courseindex-link {
+                    color: var(--pirulug-accent);
+                }
+            }
+        }
+
+        .courseindex-section-title {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+    }
+}
+
+.drawer-toggles .drawer-toggler .btn {
+    background-color: var(--pirulug-surface-elevated);
+    border: 1px solid var(--pirulug-border);
+    color: var(--pirulug-text-muted);
+    border-radius: 0.75rem;
+    box-shadow: var(--pirulug-shadow-sm);
+    transition: all 0.15s ease;
+
+    &:hover {
+        background-color: var(--pirulug-surface-hover);
+        color: var(--pirulug-text);
+        border-color: var(--pirulug-border-strong);
+    }
+}
+
+// ============================================================================
+// Course Sections & Activity Cards (Crisp Neutral Carbon Hierarchy)
+// ============================================================================
+
+.course-content {
+    .section.course-section,
+    li.section.main {
+        background-color: var(--pirulug-surface-elevated) !important;
+        border: 1px solid var(--pirulug-border) !important;
+        border-radius: 1rem;
+        padding: 1.15rem 1.25rem;
+        margin-bottom: 1rem;
+        box-shadow: var(--pirulug-shadow-sm);
+        transition: border-color 0.18s ease, box-shadow 0.18s ease;
+
+        &:hover {
+            border-color: var(--pirulug-border-strong) !important;
+        }
+    }
+
+    .course-section-header,
+    .section-item {
+        background-color: transparent !important;
+        border-color: var(--pirulug-border) !important;
+    }
+
+    .course-section-header {
+        padding-bottom: 0.5rem;
+        margin-bottom: 0.35rem;
+
+        .sectionname {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--pirulug-text);
+        }
+    }
+
+    .activity-item {
+        background-color: var(--pirulug-surface-subtle) !important;
+        border: 1px solid var(--pirulug-border) !important;
+        border-radius: 0.875rem !important;
+        padding: 0.85rem 1rem !important;
+        margin-bottom: 0.65rem;
+        transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+
+        &:hover {
+            background-color: var(--pirulug-surface-hover) !important;
+            border-color: var(--pirulug-accent-border) !important;
+            transform: translateY(-1px);
+            box-shadow: var(--pirulug-shadow-sm);
+        }
+
+        .activityname {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+    }
+
+    .section-modchooser-link,
+    button.add-content,
+    .activity-add {
+        background-color: var(--pirulug-accent-soft) !important;
+        color: var(--pirulug-accent) !important;
+        border: 1px dashed var(--pirulug-accent-border) !important;
+        border-radius: 0.75rem !important;
+        padding: 0.45rem 1rem !important;
+        font-weight: 600;
+        font-size: 0.875rem;
+        transition: all 0.15s ease;
+
+        &:hover {
+            background-color: var(--pirulug-accent) !important;
+            color: #ffffff !important;
+            border-style: solid !important;
+            border-color: var(--pirulug-accent) !important;
+        }
+    }
+}
+
+// ============================================================================
+// Cards, Blocks, Forms, Buttons & Dropdowns
+// ============================================================================
+
+.card,
+.block.card,
+.dashboard-card {
+    background-color: var(--pirulug-surface-elevated);
+    border: 1px solid var(--pirulug-border);
+    border-radius: 1rem;
+    box-shadow: var(--pirulug-shadow-sm);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--pirulug-accent-border);
+    box-shadow: var(--pirulug-shadow);
+}
+
+.form-control,
+.form-select {
+    border-radius: 0.65rem;
+    border-color: var(--pirulug-border-strong);
+    background-color: var(--pirulug-surface-subtle);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+    &:focus {
+        border-color: var(--pirulug-accent);
+        box-shadow: 0 0 0 3px var(--pirulug-accent-soft);
+    }
+}
+
+.btn {
+    font-weight: 500;
+    border-radius: 0.65rem;
+    transition: transform 0.12s ease, box-shadow 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+
+    &:active {
+        transform: scale(0.98);
+    }
+}
+
+.dropdown-menu {
+    border-radius: 0.9rem;
+    padding: 0.4rem;
+    border: 1px solid var(--pirulug-border-strong);
+    box-shadow: var(--pirulug-shadow);
+
+    .dropdown-item {
+        border-radius: 0.6rem;
+        padding: 0.45rem 0.75rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        transition: background-color 0.12s ease, color 0.12s ease;
+    }
+}
+
+// ============================================================================
+// Footer Popover Button & Dark Mode Overrides
+// ============================================================================
+
+#page-footer.footer-popover {
+    .btn-footer-popover {
+        background-color: var(--pirulug-surface-elevated) !important;
+        color: var(--pirulug-text) !important;
+        border: 1px solid var(--pirulug-border-strong) !important;
+        box-shadow: var(--pirulug-shadow);
+        transition: transform 0.15s ease, background-color 0.15s ease;
+
+        &:hover {
+            transform: translateY(-2px);
+            background-color: var(--pirulug-accent) !important;
+            color: #ffffff !important;
+            border-color: var(--pirulug-accent) !important;
+        }
+    }
+}
+
+[data-bs-theme="dark"] {
+    .bg-white {
+        background-color: var(--pirulug-surface) !important;
+    }
+
+    .bg-light {
+        background-color: var(--pirulug-surface-subtle) !important;
+    }
+
+    .text-dark {
+        color: #fafafa !important;
+    }
+
+    .border,
+    .border-bottom,
+    .border-top,
+    .border-start,
+    .border-end {
+        border-color: var(--pirulug-border) !important;
+    }
+
+    .dropdown-menu {
+        background-color: #141414;
+        border-color: var(--pirulug-border-strong);
+    }
+
+    .list-group-item {
+        background-color: var(--pirulug-surface-elevated);
+        border-color: var(--pirulug-border);
+        color: #e5e5e5;
+    }
+
+    .table {
+        --bs-table-bg: transparent;
+        --bs-table-color: #e5e5e5;
+        --bs-table-border-color: var(--pirulug-border);
+    }
+
+    #page-footer.footer-popover {
+        background-color: var(--pirulug-surface) !important;
+        color: #d4d4d4;
+        border-top: 1px solid var(--pirulug-border);
+    }
+}

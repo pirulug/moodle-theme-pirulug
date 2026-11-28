@@ -1,0 +1,37 @@
+// Pirulug pre-SCSS variables injected before Bootstrap 5.3 / Boost compilation.
+
+// Full-width layout (removes Boost's 830px content cap).
+$course-content-maxwidth: 100% !default;
+$medium-content-maxwidth: 100% !default;
+
+$border-radius: 0.75rem !default;
+$border-radius-sm: 0.5rem !default;
+$border-radius-lg: 1rem !default;
+$border-radius-xl: 1.25rem !default;
+
+$card-border-radius: 1rem !default;
+$btn-border-radius: 0.625rem !default;
+$input-border-radius: 0.625rem !default;
+$dropdown-border-radius: 0.875rem !default;
+$modal-content-border-radius: 1.25rem !default;
+
+// Light mode neutral palette.
+$body-bg: #f5f5f5 !default;
+$body-color: #171717 !default;
+$body-secondary-bg: #ffffff !default;
+$body-tertiary-bg: #fafafa !default;
+$border-color: rgba(0, 0, 0, 0.09) !default;
+
+// Dark mode pure neutral black palette (zero blue tint).
+$body-bg-dark: #0a0a0a !default;
+$body-color-dark: #fafafa !default;
+$body-secondary-color-dark: #a3a3a3 !default;
+$body-secondary-bg-dark: #121212 !default;
+$body-tertiary-bg-dark: #1a1a1a !default;
+$border-color-dark: rgba(255, 255, 255, 0.10) !default;
+$link-color-dark: #a5b4fc !default;
+$link-hover-color-dark: #c7d2fe !default;
+
+$navbar-height: 64px !default;
+$box-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05) !default;
+$box-shadow: 0 4px 16px -2px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.04) !default;

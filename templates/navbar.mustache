@@ -1,0 +1,83 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template theme_pirulug/navbar
+
+    Modern glassmorphic top navigation bar with Tailwind CSS and Dark/Light toggle.
+}}
+<nav class="navbar fixed-top navbar-expand pirulug-navbar" aria-label="{{#str}}sitemenubar, admin{{/str}}">
+    <div class="container-fluid flex items-center gap-2 px-3 sm:px-5">
+        <button class="navbar-toggler aabtn d-block d-lg-none rounded-xl border border-slate-200/80 p-2 dark:border-slate-700/80"
+                data-toggler="drawers"
+                data-action="toggle"
+                data-target="theme_boost-drawers-primary">
+            <span class="navbar-toggler-icon"></span>
+            <span class="visually-hidden">{{#str}}sidepanel, core{{/str}}</span>
+        </button>
+
+        <a href="{{{ config.homeurl }}}"
+           class="navbar-brand d-none d-lg-flex items-center gap-2.5 m-0 me-4 p-0 font-display text-lg font-bold tracking-tight text-slate-900 dark:text-white aabtn">
+            {{# output.should_display_navbar_logo }}
+                <img src="{{output.get_compact_logo_url}}" class="logo max-h-9 w-auto" alt="{{sitename}}">
+            {{/ output.should_display_navbar_logo }}
+            {{^ output.should_display_navbar_logo }}
+                <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-600 text-sm font-bold text-white shadow-sm shadow-indigo-500/30">
+                    P
+                </span>
+                <span>{{{ sitename }}}</span>
+            {{/ output.should_display_navbar_logo }}
+        </a>
+
+        {{#primarymoremenu}}
+            <div class="primary-navigation">
+                {{> core/primarymoremenu}}
+            </div>
+        {{/primarymoremenu}}
+
+        {{# output.page_heading_menu}}
+            <ul class="navbar-nav d-none d-lg-flex my-1 px-1">
+                {{{ output.page_heading_menu }}}
+            </ul>
+        {{/output.page_heading_menu}}
+
+        <div id="usernavigation" class="navbar-nav ms-auto flex h-full items-center gap-1.5">
+            {{# output.search_box }}
+                {{{ output.search_box }}}
+            {{/output.search_box}}
+            {{#langmenu}}
+                {{> theme_boost/language_menu }}
+                <div class="divider border-start h-75 align-self-center mx-1"></div>
+            {{/langmenu}}
+            {{# output.colour_mode_menu }}
+                {{{ . }}}
+                <div class="divider border-start h-75 align-self-center mx-1"></div>
+            {{/ output.colour_mode_menu }}
+            {{{ output.edit_switch }}}
+            {{# output.navbar_plugin_output }}
+                {{{ . }}}
+                <div class="divider border-start h-75 align-self-center mx-1"></div>
+            {{/output.navbar_plugin_output}}
+            {{#usermenu}}
+                <div class="d-flex align-items-stretch usermenu-container" data-region="usermenu">
+                    {{> core/user_menu }}
+                </div>
+            {{/usermenu}}
+        </div>
+    </div>
+</nav>
+
+{{> theme_boost/primary-drawer-mobile }}

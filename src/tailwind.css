@@ -1,0 +1,58 @@
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@source "../templates/**/*.mustache";
+@source "../layout/**/*.php";
+
+/* Enable dark: utilities for both .dark class and Bootstrap 5.3 [data-bs-theme="dark"] */
+@custom-variant dark (&:where(.dark, .dark *, [data-bs-theme="dark"], [data-bs-theme="dark"] *));
+
+@theme {
+    --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-display: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", "Inter Variable", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --color-brand-50: #eef2ff;
+    --color-brand-100: #e0e7ff;
+    --color-brand-500: #6366f1;
+    --color-brand-600: #4f46e5;
+    --color-brand-700: #4338ca;
+}
+
+@layer components {
+    .pirulug-navbar {
+        @apply fixed top-0 inset-x-0 z-[1030] h-16 border-b border-neutral-200/80 bg-white/85 backdrop-blur-xl transition-colors duration-200 dark:border-neutral-800/80 dark:bg-neutral-950/90;
+    }
+
+    .pirulug-mode-btn {
+        @apply inline-flex h-9 items-center justify-center gap-1.5 rounded-xl border border-neutral-200/90 bg-neutral-100/90 px-3 text-sm font-medium text-neutral-700 transition hover:bg-neutral-200/80 hover:text-neutral-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:bg-neutral-800 dark:hover:text-white;
+    }
+
+    .pirulug-mode-menu {
+        @apply mt-2 min-w-44 rounded-2xl border border-neutral-200/80 bg-white/95 p-1.5 shadow-xl backdrop-blur-xl dark:border-neutral-800 dark:bg-neutral-900/95;
+    }
+
+    .pirulug-mode-item {
+        @apply flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-neutral-700 transition hover:bg-neutral-100 dark:text-neutral-200 dark:hover:bg-neutral-800;
+    }
+
+    .pirulug-mode-item.active {
+        @apply bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300;
+    }
+
+    .pirulug-login-shell {
+        @apply min-h-screen flex flex-col lg:flex-row bg-neutral-100 text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100;
+    }
+
+    .pirulug-login-hero {
+        @apply relative hidden lg:flex lg:w-1/2 flex-col justify-between overflow-hidden bg-gradient-to-br from-indigo-600 via-violet-700 to-neutral-950 p-12 text-white;
+    }
+
+    .pirulug-login-panel {
+        @apply relative flex flex-1 flex-col items-center justify-center px-6 py-12 sm:px-12;
+    }
+
+    .pirulug-login-card {
+        @apply w-full max-w-md rounded-3xl border border-neutral-200/80 bg-white/95 p-8 shadow-2xl shadow-black/5 backdrop-blur-xl dark:border-neutral-800 dark:bg-neutral-900/95 dark:shadow-black/60;
+    }
+}

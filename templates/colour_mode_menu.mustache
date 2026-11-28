@@ -1,0 +1,61 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template theme_pirulug/colour_mode_menu
+
+    Light / Dark / System switcher dropdown built with Tailwind CSS utilities.
+}}
+<div class="colourmodemenu flex items-center"
+     data-region="pirulug-colourmode-menu"
+     data-cookieattributes="{{cookieattributes}}"
+     data-canpersist="{{canpersist}}">
+    <div class="dropdown">
+        <button type="button"
+                id="pirulug-colourmode-toggle"
+                data-bs-toggle="dropdown"
+                aria-haspopup="true"
+                aria-controls="pirulug-colourmode-action-menu"
+                title="{{currenttogglelabel}}"
+                class="pirulug-mode-btn dropdown-toggle">
+            <i class="icon fa {{currenticon}} fa-fw m-0" aria-hidden="true" data-region="pirulug-colourmode-current-icon"></i>
+            <span class="visually-hidden" data-region="pirulug-colourmode-current-label">{{currenttogglelabel}}</span>
+        </button>
+        <div role="menu"
+             aria-labelledby="pirulug-colourmode-toggle"
+             id="pirulug-colourmode-action-menu"
+             class="dropdown-menu dropdown-menu-end pirulug-mode-menu">
+            {{#modes}}
+                <button type="button"
+                        class="dropdown-item pirulug-mode-item{{#isactive}} active{{/isactive}}"
+                        role="menuitemradio"
+                        data-action="pirulug-set-colourmode"
+                        data-colourmode="{{mode}}"
+                        data-icon="{{icon}}"
+                        data-togglelabel="{{togglelabel}}"
+                        aria-checked="{{#isactive}}true{{/isactive}}{{^isactive}}false{{/isactive}}">
+                    <i class="icon fa {{icon}} fa-fw" aria-hidden="true"></i>
+                    <span>{{label}}</span>
+                </button>
+            {{/modes}}
+        </div>
+    </div>
+</div>
+{{#js}}
+require(['theme_pirulug/colourmode'], function(ColourMode) {
+    ColourMode.init();
+});
+{{/js}}
