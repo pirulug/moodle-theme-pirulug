@@ -21,7 +21,7 @@
 }}
 <nav class="navbar fixed-top navbar-expand pirulug-navbar" aria-label="{{#str}}sitemenubar, admin{{/str}}">
     <div class="container-fluid flex items-center gap-2 px-3 sm:px-5">
-        <button class="navbar-toggler aabtn d-block d-lg-none rounded-xl border border-slate-200/80 p-2 dark:border-slate-700/80"
+        <button class="navbar-toggler aabtn d-block d-lg-none rounded-xs border border-neutral-200/80 p-2 dark:border-neutral-800"
                 data-toggler="drawers"
                 data-action="toggle"
                 data-target="theme_boost-drawers-primary">
@@ -30,12 +30,12 @@
         </button>
 
         <a href="{{{ config.homeurl }}}"
-           class="navbar-brand d-none d-lg-flex items-center gap-2.5 m-0 me-4 p-0 font-display text-lg font-bold tracking-tight text-slate-900 dark:text-white aabtn">
+           class="navbar-brand d-none d-lg-flex items-center gap-2.5 m-0 me-4 p-0 font-display text-lg font-bold tracking-tight text-neutral-900 dark:text-white aabtn">
             {{# output.should_display_navbar_logo }}
                 <img src="{{output.get_compact_logo_url}}" class="logo max-h-9 w-auto" alt="{{sitename}}">
             {{/ output.should_display_navbar_logo }}
             {{^ output.should_display_navbar_logo }}
-                <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-600 text-sm font-bold text-white shadow-sm shadow-indigo-500/30">
+                <span class="inline-flex h-8 w-8 items-center justify-center rounded-xs bg-indigo-600 text-sm font-bold text-white shadow-sm shadow-indigo-500/30">
                     P
                 </span>
                 <span>{{{ sitename }}}</span>

@@ -4,16 +4,26 @@
 $course-content-maxwidth: 100% !default;
 $medium-content-maxwidth: 100% !default;
 
-$border-radius: 0.75rem !default;
-$border-radius-sm: 0.5rem !default;
-$border-radius-lg: 1rem !default;
-$border-radius-xl: 1.25rem !default;
+$border-radius: 0.125rem !default;
+$border-radius-sm: 0.125rem !default;
+$border-radius-lg: 0.125rem !default;
+$border-radius-xl: 0.125rem !default;
+$border-radius-xxl: 0.125rem !default;
+$activity-border-radius: 0.125rem !default;
+$mds-border-radius-sm: 0.125rem !default;
+$mds-border-radius-md: 0.125rem !default;
+$mds-border-radius-lg: 0.125rem !default;
+$mds-border-radius-xl: 0.125rem !default;
 
-$card-border-radius: 1rem !default;
-$btn-border-radius: 0.625rem !default;
-$input-border-radius: 0.625rem !default;
-$dropdown-border-radius: 0.875rem !default;
-$modal-content-border-radius: 1.25rem !default;
+$card-border-radius: 0.125rem !default;
+$btn-border-radius: 0.125rem !default;
+$btn-border-radius-sm: 0.125rem !default;
+$btn-border-radius-lg: 0.125rem !default;
+$input-border-radius: 0.125rem !default;
+$input-border-radius-sm: 0.125rem !default;
+$input-border-radius-lg: 0.125rem !default;
+$dropdown-border-radius: 0.125rem !default;
+$modal-content-border-radius: 0.125rem !default;
 
 // Light mode neutral palette.
 $body-bg: #f5f5f5 !default;

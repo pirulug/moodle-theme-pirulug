@@ -1,9 +1,17 @@
-// Pirulug post-SCSS modern UI/UX design system (100% Full Width + Neutral Black Dark Mode).
+// Pirulug post-SCSS modern UI/UX design system (100% Full Width + Neutral Black + Radius XS).
 
 :root {
     --pirulug-font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     --pirulug-font-display: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', 'Inter Variable', system-ui, sans-serif;
     --pirulug-font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --pirulug-radius: 0.125rem;
+
+    --bs-border-radius: 0.125rem;
+    --bs-border-radius-sm: 0.125rem;
+    --bs-border-radius-lg: 0.125rem;
+    --bs-border-radius-xl: 0.125rem;
+    --bs-border-radius-xxl: 0.125rem;
 
     --pirulug-accent: #{$primary};
     --pirulug-accent-soft: rgba(79, 70, 229, 0.10);
@@ -115,7 +123,7 @@ a.aalink:hover,
     box-shadow: 0 1px 0 var(--pirulug-border);
 
     .primary-navigation .navigation .nav-link {
-        border-radius: 0.625rem;
+        border-radius: var(--pirulug-radius);
         padding: 0.45rem 0.85rem;
         margin: 0 0.125rem;
         font-size: 0.9rem;
@@ -138,7 +146,7 @@ a.aalink:hover,
 
     .editmode-switch-form {
         padding: 0.25rem 0.65rem;
-        border-radius: 0.75rem;
+        border-radius: var(--pirulug-radius);
         background-color: var(--pirulug-surface-subtle);
         border: 1px solid var(--pirulug-border);
         margin-right: 0.25rem;
@@ -152,7 +160,7 @@ a.aalink:hover,
 
     .usermenu .userbutton,
     .usermenu .dropdown-toggle {
-        border-radius: 0.75rem;
+        border-radius: var(--pirulug-radius);
         padding: 0.3rem 0.65rem;
         transition: background-color 0.15s ease;
 
@@ -179,7 +187,7 @@ a.aalink:hover,
     .main-inner {
         background-color: var(--pirulug-surface);
         border: 1px solid var(--pirulug-border);
-        border-radius: 1rem;
+        border-radius: var(--pirulug-radius) !important;
         box-shadow: var(--pirulug-shadow);
         margin: 1rem 0 1.5rem 0 !important;
         padding: 1.5rem 2rem;
@@ -217,7 +225,7 @@ a.aalink:hover,
 }
 
 // ============================================================================
-// Secondary Navigation (Modern Segmented Pill Tabs)
+// Secondary Navigation (Crisp XS Tabs)
 // ============================================================================
 
 .secondary-navigation {
@@ -234,7 +242,7 @@ a.aalink:hover,
 
             .nav-link {
                 border: 1px solid transparent;
-                border-radius: 0.65rem;
+                border-radius: var(--pirulug-radius) !important;
                 padding: 0.45rem 0.9rem;
                 font-size: 0.875rem;
                 font-weight: 500;
@@ -267,6 +275,7 @@ a.aalink:hover,
 .drawer {
     background-color: var(--pirulug-surface) !important;
     border: 1px solid var(--pirulug-border) !important;
+    border-radius: var(--pirulug-radius) !important;
     box-shadow: var(--pirulug-shadow);
 
     .drawerheader {
@@ -278,7 +287,7 @@ a.aalink:hover,
 
     .courseindex {
         .courseindex-item {
-            border-radius: 0.625rem;
+            border-radius: var(--pirulug-radius) !important;
             padding: 0.4rem 0.6rem;
             margin-bottom: 0.15rem;
             transition: background-color 0.15s ease, color 0.15s ease;
@@ -310,7 +319,7 @@ a.aalink:hover,
     background-color: var(--pirulug-surface-elevated);
     border: 1px solid var(--pirulug-border);
     color: var(--pirulug-text-muted);
-    border-radius: 0.75rem;
+    border-radius: var(--pirulug-radius) !important;
     box-shadow: var(--pirulug-shadow-sm);
     transition: all 0.15s ease;
 
@@ -322,7 +331,7 @@ a.aalink:hover,
 }
 
 // ============================================================================
-// Course Sections & Activity Cards (Crisp Neutral Carbon Hierarchy)
+// Course Sections & Activity Cards (Crisp Neutral Carbon + Radius XS)
 // ============================================================================
 
 .course-content {
@@ -330,7 +339,7 @@ a.aalink:hover,
     li.section.main {
         background-color: var(--pirulug-surface-elevated) !important;
         border: 1px solid var(--pirulug-border) !important;
-        border-radius: 1rem;
+        border-radius: var(--pirulug-radius) !important;
         padding: 1.15rem 1.25rem;
         margin-bottom: 1rem;
         box-shadow: var(--pirulug-shadow-sm);
@@ -342,9 +351,12 @@ a.aalink:hover,
     }
 
     .course-section-header,
-    .section-item {
+    .section-item,
+    .course-content-item-content,
+    .course-section .section-item > div {
         background-color: transparent !important;
         border-color: var(--pirulug-border) !important;
+        border-radius: var(--pirulug-radius) !important;
     }
 
     .course-section-header {
@@ -361,7 +373,7 @@ a.aalink:hover,
     .activity-item {
         background-color: var(--pirulug-surface-subtle) !important;
         border: 1px solid var(--pirulug-border) !important;
-        border-radius: 0.875rem !important;
+        border-radius: var(--pirulug-radius) !important;
         padding: 0.85rem 1rem !important;
         margin-bottom: 0.65rem;
         transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
@@ -385,7 +397,7 @@ a.aalink:hover,
         background-color: var(--pirulug-accent-soft) !important;
         color: var(--pirulug-accent) !important;
         border: 1px dashed var(--pirulug-accent-border) !important;
-        border-radius: 0.75rem !important;
+        border-radius: var(--pirulug-radius) !important;
         padding: 0.45rem 1rem !important;
         font-weight: 600;
         font-size: 0.875rem;
@@ -401,15 +413,25 @@ a.aalink:hover,
 }
 
 // ============================================================================
-// Cards, Blocks, Forms, Buttons & Dropdowns
+// Cards, Blocks, Forms, Buttons & Dropdowns (Radius XS)
 // ============================================================================
+
+.card,
+.block.card,
+.dashboard-card,
+.modal-content,
+.alert,
+.badge,
+.popover,
+.toast {
+    border-radius: var(--pirulug-radius) !important;
+}
 
 .card,
 .block.card,
 .dashboard-card {
     background-color: var(--pirulug-surface-elevated);
     border: 1px solid var(--pirulug-border);
-    border-radius: 1rem;
     box-shadow: var(--pirulug-shadow-sm);
     transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 }
@@ -422,7 +444,7 @@ a.aalink:hover,
 
 .form-control,
 .form-select {
-    border-radius: 0.65rem;
+    border-radius: var(--pirulug-radius) !important;
     border-color: var(--pirulug-border-strong);
     background-color: var(--pirulug-surface-subtle);
     transition: border-color 0.15s ease, box-shadow 0.15s ease;
@@ -435,7 +457,7 @@ a.aalink:hover,
 
 .btn {
     font-weight: 500;
-    border-radius: 0.65rem;
+    border-radius: var(--pirulug-radius) !important;
     transition: transform 0.12s ease, box-shadow 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
 
     &:active {
@@ -444,13 +466,13 @@ a.aalink:hover,
 }
 
 .dropdown-menu {
-    border-radius: 0.9rem;
-    padding: 0.4rem;
+    border-radius: var(--pirulug-radius) !important;
+    padding: 0.35rem;
     border: 1px solid var(--pirulug-border-strong);
     box-shadow: var(--pirulug-shadow);
 
     .dropdown-item {
-        border-radius: 0.6rem;
+        border-radius: var(--pirulug-radius) !important;
         padding: 0.45rem 0.75rem;
         font-size: 0.875rem;
         font-weight: 500;
@@ -463,6 +485,11 @@ a.aalink:hover,
 // ============================================================================
 
 #page-footer.footer-popover {
+    .btn-footer-popover,
+    .btn-footer-communication {
+        border-radius: var(--pirulug-radius) !important;
+    }
+
     .btn-footer-popover {
         background-color: var(--pirulug-surface-elevated) !important;
         color: var(--pirulug-text) !important;
